@@ -54,6 +54,14 @@
 	const circleClass =
 		'flex size-6.5 shrink-0 items-center justify-center rounded-full border border-base-200/60 bg-base-0 text-base-500 shadow-lg transition-colors hover:bg-base-100 hover:text-base-900 dark:border-base-700/60 dark:bg-base-850 dark:text-base-400 dark:hover:bg-base-800 dark:hover:text-base-0';
 
+	const getTimestampedFileName = (mimeType: string) => {
+		const now = new Date();
+		const pad = (n: number) => String(n).padStart(2, '0');
+		const ts = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+		const ext = (mimeType.split('/')[1] || 'png').split(/[+;]/)[0];
+		return `image_${ts}.${ext}`;
+	};
+
 	let previewElement = null;
 	let focusTrap: FocusTrap.FocusTrap | null = null;
 
@@ -129,11 +137,7 @@
 				type: mimeType
 			});
 
-			// create file name based on the MIME type, alt should be a valid file name with extension
-			const fileName = `${$i18n
-				.t('Generated Image')
-				.toLowerCase()
-				.replace(/ /g, '_')}.${mimeType.split('/')[1].split(/[+;]/)[0]}`;
+			const fileName = getTimestampedFileName(mimeType);
 
 			// Use FileSaver to save the blob
 			saveAs(blob, fileName);
@@ -149,11 +153,7 @@
 					// Create a new Blob with the correct MIME type
 					const blobWithType = new Blob([blob], { type: mimeType });
 
-					// create file name based on the MIME type, alt should be a valid file name with extension
-					const fileName = `${$i18n
-						.t('Generated Image')
-						.toLowerCase()
-						.replace(/ /g, '_')}.${mimeType.split('/')[1].split(/[+;]/)[0]}`;
+					const fileName = getTimestampedFileName(mimeType);
 
 					// Use FileSaver to save the blob
 					saveAs(blobWithType, fileName);
@@ -186,11 +186,7 @@
 					// Create a new Blob with the correct MIME type
 					const blobWithType = new Blob([blob], { type: mimeType });
 
-					// create file name based on the MIME type, alt should be a valid file name with extension
-					const fileName = `${$i18n
-						.t('Generated Image')
-						.toLowerCase()
-						.replace(/ /g, '_')}.${mimeType.split('/')[1].split(/[+;]/)[0]}`;
+					const fileName = getTimestampedFileName(mimeType);
 
 					// Use FileSaver to save the blob
 					saveAs(blobWithType, fileName);
